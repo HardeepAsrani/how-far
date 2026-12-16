@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; frame-src 'self'">
+<meta name="color-scheme" content="dark">
+<title>how-far · How far has your AI coding taken you?</title>
+<meta name="description" content="how-far turns your Claude Code and Codex token usage into a journey through space: past the Moon, Mars and Jupiter. It runs on your computer; nothing is sent anywhere.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hardeepasrani.github.io/how-far/">
+<meta property="og:title" content="how-far · How far has your AI coding taken you?">
+<meta property="og:description" content="Turn your Claude Code and Codex tokens into a trip through space. Runs locally; nothing leaves your computer.">
+<meta property="og:image" content="https://hardeepasrani.github.io/how-far/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="how-far · How far has your AI coding taken you?">
+<meta name="twitter:description" content="Turn your Claude Code and Codex tokens into a trip through space. Runs locally; nothing leaves your computer.">
+<meta name="twitter:image" content="https://hardeepasrani.github.io/how-far/og.png">
+<style>
+:root {
+  --void:#04060c; --panel:#0b1120; --line:rgba(160,180,220,.16);
+  --ink:#eef1f7; --dim:#8590a6; --flare:#ff5a36; --ice:#8fd3ff; --gold:#ffcf6e;
+  --display: "Avenir Next Condensed", "DIN Condensed", "Futura", "Helvetica Neue", "Arial Narrow", sans-serif;
+  --text: "Avenir Next", "Avenir", "Segoe UI", "Helvetica Neue", sans-serif;
+  --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; color:var(--ink); font: 16px/1.6 var(--text);
+  background: radial-gradient(1100px 600px at 80% -10%, rgba(255,90,54,.12), transparent 60%),
+              radial-gradient(900px 600px at -10% 30%, rgba(70,90,190,.14), transparent 60%), var(--void); }
+a { color: var(--ice); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+nav.top { display:flex; justify-content: space-between; align-items:center; padding: 22px 0; }
+.logo { font: 700 14px/1 var(--display); letter-spacing:.32em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+.logo b { color: var(--flare); }
+.pill { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:999px; padding: 9px 16px; color: var(--ink); text-decoration:none;
+  font: 700 12px/1 var(--display); letter-spacing:.16em; text-transform: uppercase; }
+.pill:hover { border-color: var(--ice); }
+.pill svg { width:15px; height:15px; fill: currentColor; }
+
+.hero { padding: 48px 0 28px; }
+.kicker { font: 600 12px/1 var(--display); letter-spacing:.32em; text-transform: uppercase; color: var(--flare); }
+h1 { font: 700 clamp(48px, 8.4vw, 108px)/.92 var(--display); letter-spacing: -.01em; margin: 18px 0 22px; max-width: 13ch; }
+.lede { font-size: clamp(17px, 2vw, 20px); color: #c7cfdf; max-width: 58ch; margin: 0 0 30px; }
+.cta { display:flex; flex-wrap: wrap; gap: 12px; align-items:center; }
+.install { display:flex; align-items:center; gap: 14px; background: var(--panel); border:1px solid var(--line); border-radius: 14px; padding: 12px 12px 12px 18px; font: 15px/1 var(--mono); }
+.install span { color: var(--dim); }
+.install button { background: var(--flare); color:#fff; border:0; border-radius: 10px; padding: 10px 14px; cursor:pointer; font: 700 12px/1 var(--display); letter-spacing:.16em; text-transform: uppercase; }
+.small { color: var(--dim); font-size: 13px; margin-top: 12px; }
+
+.demo { margin: 36px 0 12px; position: relative; }
+.demo iframe { display:block; width:100%; aspect-ratio: 16 / 9; min-height: 520px; border:1px solid var(--line); border-radius: 20px; background: var(--void);
+  box-shadow: 0 40px 120px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.02); }
+.demo .label { position:absolute; top:-12px; left: 24px; background: var(--gold); color: #1b1203; border-radius: 999px; padding: 6px 12px; font: 700 11px/1 var(--display); letter-spacing:.18em; text-transform: uppercase; }
+.demo + p { color: var(--dim); font-size: 13px; text-align: center; margin: 14px 0 0; }
+
+section { padding: 72px 0 8px; }
+h2 { font: 700 clamp(30px, 4vw, 46px)/1 var(--display); margin: 0 0 14px; }
+section > .wrap > p.intro { color: #c7cfdf; max-width: 62ch; margin: 0 0 30px; }
+.cols { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.card { background: var(--panel); border:1px solid var(--line); border-radius: 18px; padding: 22px 22px 18px; }
+.card h3 { font: 700 22px/1.1 var(--display); margin: 0 0 8px; }
+.card p { margin: 0; color: #c7cfdf; font-size: 15px; }
+.card .dot { width: 30px; height: 30px; border-radius: 50%; margin-bottom: 14px; }
+pre.term { background: #070b15; border:1px solid var(--line); border-radius: 16px; padding: 20px 22px; overflow-x: auto; font: 13.5px/1.55 var(--mono); color: #d7deeb; margin: 0; }
+pre.term .p { color: var(--dim); } pre.term .a { color: var(--ice); } pre.term .o { color: var(--flare); } pre.term .g { color: var(--gold); }
+.split { display:grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+ul.ticks { list-style: none; padding: 0; margin: 0; }
+ul.ticks li { padding: 10px 0 10px 28px; border-bottom: 1px solid var(--line); position: relative; color: #c7cfdf; }
+ul.ticks li::before { content: ''; position:absolute; left: 4px; top: 19px; width: 9px; height: 9px; border-radius: 50%; background: var(--ice); box-shadow: 0 0 10px var(--ice); }
+ul.ticks b { color: var(--ink); }
+code { font: .92em var(--mono); background: rgba(160,180,220,.1); padding: 1px 6px; border-radius: 6px; }
+.social { display:flex; gap: 10px; }
+.social a { display:inline-flex; width: 38px; height: 38px; align-items:center; justify-content:center; border:1px solid var(--line); border-radius: 50%; color: var(--ink); }
+.social a:hover { border-color: var(--ice); }
+.social svg { width: 17px; height: 17px; fill: currentColor; }
+footer a { color: var(--ink); }
+footer { margin-top: 88px; padding: 28px 0 48px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13.5px; display:flex; justify-content: space-between; align-items:center; gap: 16px; flex-wrap: wrap; }
+:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .split { grid-template-columns: 1fr; }
+  .demo iframe { aspect-ratio: auto; height: 78vh; min-height: 560px; }
+  .install { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top">
+    <a class="logo" href="./"><b>●</b>&nbsp; how-far</a>
+    <a class="pill" href="https://github.com/HardeepAsrani/how-far"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+  </nav>
+
+  <header class="hero">
+    <div class="kicker">For Claude Code and Codex</div>
+    <h1>How far has your AI coding taken you?</h1>
+    <p class="lede">how-far turns the tokens you spend in Claude Code and Codex into distance travelled from Earth. Past the Moon, Mars and Jupiter, with a real fact at every stop. It runs on your computer; nothing is sent anywhere.</p>
+    <div class="cta">
+      <div class="install"><span>$</span> <code id="cmd" style="background:none;padding:0">npx how-far</code><button id="copy">Copy</button></div>
+      <a class="pill" href="#setup">Install for the status line</a>
+    </div>
+    <p class="small">Needs Node.js 22.15 or newer.</p>
+  </header>
+
+  <div class="demo">
+    <span class="label">Live demo · sample data</span>
+    <iframe src="demo.html" title="how-far demo with sample data" loading="lazy"></iframe>
+  </div>
+  <p>Drag to travel, scroll to zoom, click any planet. Run <code>how-far --web</code> to see your own.</p>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>1 token ≈ 1 km</h2>
+    <p class="intro">Output tokens count fully; input and cache writes count a quarter; cache reads count a fortieth, roughly in line with what each costs to process. You can change the weights.</p>
+    <div class="cols">
+      <div class="card"><div class="dot" style="background:radial-gradient(circle at 35% 30%,#fff 0,#c9c6bf 25%,#4f4c48 80%)"></div><h3>26 stops, real facts</h3><p>From the edge of space to Proxima Centauri, each with a sourced fact, mostly from NASA. Only the places you have reached, and the next one, are shown.</p></div>
+      <div class="card"><div class="dot" style="background:radial-gradient(circle at 35% 30%,#fff 0,#ffcf6e 25%,#7a4a12 80%)"></div><h3>Achievements and streaks</h3><p>Pass Jupiter, reach the Moon in one session, use both tools in a day, keep a 30-day streak. Fifteen in all, and they are permanent.</p></div>
+      <div class="card"><div class="dot" style="background:radial-gradient(circle at 35% 30%,#fff 0,#ff8a66 25%,#6e2412 80%)"></div><h3>Today, week, month, all time</h3><p>Your all-time distance keeps growing even after Claude Code and Codex delete old logs, because how-far keeps a small history of daily totals.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <h2>In your terminal</h2>
+      <p class="intro" style="margin-bottom:20px">Run <code>how-far</code> for the summary, <code>how-far facts</code> for the journey so far, or <code>how-far --web</code> for the map.</p>
+<pre class="term"><span class="p">$</span> how-far
+
+  🚀 HOW FAR · 16 Dec 2026
+
+  Today           848k km   <span class="p">▸</span> 2.2× the distance to the Moon
+  This week        45M km   <span class="p">▸</span> past Venus at its closest
+  This month      171M km   <span class="p">▸</span> past the Sun's distance (1 AU)
+  All time        <b>410M km</b>   <span class="p">▸</span> <span class="a">past Mars at its farthest</span>
+
+  Mars at its farthest <span class="o">━━━●</span><span class="p">────────────────────</span> Jupiter
+  Next: <span class="g">Jupiter</span> · 177M km to go</pre>
+    </div>
+    <div id="setup">
+      <h2>Always on</h2>
+      <p class="intro" style="margin-bottom:20px">Install it once and it keeps itself up to date.</p>
+<pre class="term"><span class="p">$</span> npm install -g how-far
+<span class="p">$</span> how-far setup</pre>
+      <ul class="ticks" style="margin-top:18px">
+        <li><b>Claude Code status line</b>: <code>🚀 This session 636k km · All time 410M km</code>. Already have one? Keep it and show how-far below.</li>
+        <li><b>Hooks</b> for Claude Code and Codex save your history when a session ends.</li>
+        <li><b>Codex status line</b> (experimental, Codex 0.177+): <code>codex mcp add how-far -- how-far codex-statusline</code>, then pick how-far in Codex's <code>/statusline</code>.</li>
+        <li>Shows every change and asks first. <code>how-far setup --remove</code> undoes it.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Private by design</h2>
+    <p class="intro">how-far reads the logs Claude Code and Codex already keep on your computer and takes only token counts, times and ids from them. Prompts, code, file paths and project names are never stored. It has no server, no account and no analytics, and its web page can't make network requests.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>Made by <a href="https://x.com/HardeepAsrani">@HardeepAsrani</a> · MIT licence</span>
+    <span class="social">
+      <a href="https://github.com/HardeepAsrani/how-far" aria-label="how-far on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <a href="https://x.com/HardeepAsrani" aria-label="@HardeepAsrani on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.3L1 2h6.3l4.4 5.9L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg></a>
+    </span>
+  </footer>
+</div>
+<script>
+document.getElementById('copy').onclick = function () {
+  var b = this;
+  navigator.clipboard.writeText(document.getElementById('cmd').textContent).then(function () {
+    b.textContent = 'Copied';
+    setTimeout(function () { b.textContent = 'Copy'; }, 1600);
+  });
+};
+</script>
+</body>
+</html>
