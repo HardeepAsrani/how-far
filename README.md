@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/how-far"><img src="https://img.shields.io/npm/v/how-far?color=ff5a36&label=npm" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/@hardeepasrani/how-far"><img src="https://img.shields.io/npm/v/@hardeepasrani/how-far?color=ff5a36&label=npm" alt="npm version"></a>
   <a href="https://github.com/HardeepAsrani/how-far/actions/workflows/test.yml"><img src="https://github.com/HardeepAsrani/how-far/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
   <img src="https://img.shields.io/badge/dependencies-0-8fd3ff" alt="No dependencies">
   <img src="https://img.shields.io/badge/node-%E2%89%A522.15-8fd3ff" alt="Node 22.15 or newer">
@@ -25,7 +25,7 @@ You've spent millions of tokens with Claude Code and Codex. **How far is that?**
 Every stop comes with a real, sourced fact. You earn achievements and streaks along the way. And it all runs on your computer: no account, no server, nothing uploaded.
 
 ```
-$ npx how-far
+$ npx @hardeepasrani/how-far
 
   🚀 HOW FAR · 16 Dec 2026
 
@@ -96,13 +96,13 @@ Requires Node.js 22.15 or newer.
 **Just look:**
 
 ```
-npx how-far
+npx @hardeepasrani/how-far
 ```
 
 **Install it, with the status line and automatic saving:**
 
 ```
-npm install -g how-far
+npm install -g @hardeepasrani/how-far
 how-far setup
 ```
 

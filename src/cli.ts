@@ -264,7 +264,7 @@ async function setup(flags: Set<string>, commandOverride: string | undefined, fi
   if (!command) {
     options.stderr(
       'The status line and hooks run how-far often, so it needs to be installed rather than run through npx:\n\n' +
-        '  npm install -g how-far\n  how-far setup\n',
+        '  npm install -g @hardeepasrani/how-far\n  how-far setup\n',
     );
     return 1;
   }

@@ -112,7 +112,7 @@ test('setup asks for a global install when how-far is not on PATH', async () => 
   writeJson(claudeFile(home), {});
   const result = await exec(['setup', '--yes'], { onPath: false });
   assert.equal(result.code, 1);
-  assert.match(result.err, /npm install -g how-far/);
+  assert.match(result.err, /npm install -g @hardeepasrani\/how-far/);
   const dev = await exec(['setup', '--yes', '--command', 'node /dev/bin.js'], { onPath: false });
   assert.equal(dev.code, 0);
   assert.equal(readJson(claudeFile(home)).statusLine.command, 'node /dev/bin.js statusline');

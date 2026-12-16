@@ -1,5 +1,5 @@
 {
-  "name": "how-far",
+  "name": "@hardeepasrani/how-far",
   "version": "0.0.1",
   "description": "How far has your AI coding taken you? Turns Claude Code and Codex token usage into a journey through space. Runs locally; nothing leaves your computer.",
   "license": "MIT",
